@@ -3,37 +3,78 @@
         <h1>Modifier un Joueur:</h1>
         <br>
     </div>
-    <form>
+    <form [formGroup]="joueurForm">
         <div class="col-sm-2 col-md-2 col-lg-2">
             <label>ID Joueur</label>
-            <input readonly type="text" [(ngModel)]="currentJoueur.idJoueur" name="idJoueur" class="form-control">
+            <input readonly type="text" [(ngModel)]="currentJoueur.idJoueur" formControlName="idJoueur" name="idJoueur" class="form-control">
+            @if (joueurForm.controls['idJoueur']?.hasError('required') && joueurForm.controls['idJoueur']?.touched) {
+                <div class="text-danger">ID est obloigatoire</div>
+            }
+            @if (joueurForm.controls['idJoueur']?.hasError('pattern') && joueurForm.controls['idJoueur']?.touched) {
+                <div class="text-danger">ID doit être un numéro</div>
+            }
         </div>
         <div class="col-sm-4 col-md-4 col-lg-4">
             <label>Nom Joueur</label>
-            <input type="text" [(ngModel)]="currentJoueur.nomJoueur" name="nomJoueur" class="form-control">
+            <input type="text" [(ngModel)]="currentJoueur.nomJoueur" formControlName="nomJoueur" name="nomJoueur" class="form-control">
+            @if (joueurForm.controls['nomJoueur']?.hasError('required') && joueurForm.controls['nomJoueur']?.touched) {
+                <div class="text-danger">Nom est obligatoire</div>
+                
+            }
+            @if (joueurForm.controls['nomJoueur']?.hasError('minlength') && joueurForm.controls['nomJoueur']?.touched) {
+                <div class="text-danger">Nom doit contient au minimum 6 chractères</div>
+            }
+            @if (joueurForm.controls['nomJoueur']?.hasError('pattern') && joueurForm.controls['nomJoueur']?.touched) {
+                <div class="text-danger">Editez le nom</div>
+            }
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Email</label>
+            <input type="text" [(ngModel)]="currentJoueur.email" formControlName="email" name="email" class="form-control">
+            @if (joueurForm.controls['email']?.hasError('required') && joueurForm.controls['email']?.touched) {
+                <div class="text-danger">Email est obligatoire</div>
+                
+            }
+            @if (joueurForm.controls['email']?.hasError('email') && joueurForm.controls['email']?.touched) {
+                <div class="text-danger">Votre email est invalid</div>
+            }
+            
         </div>
         <div class="col-sm-4 col-md-4 col-lg-4">
             <label>Equipe</label>
-            <select class="form-control form-control-lg" [(ngModel)]="updatedEquipeId" id="idEquipe" name="idEquipe">
+            <select class="form-control form-control-lg" [(ngModel)]="updatedEquipeId" formControlName="equipe" id="idEquipe" name="idEquipe">
                 @for(equipe of equipes; track equipe.idEquipe){
                     <option [value]="equipe.idEquipe">{{equipe.nomEquipe}}</option>
                 }
             </select>
+            @if (joueurForm.controls['equipe']?.hasError('required') && joueurForm.controls['equipe']?.touched) {
+                <div class="text-danger">Equipe est obligatoire</div>
+                
+            }
         </div>
         <div class="col-sm-4 col-md-4 col-lg-4">
             <label>Date Transfert</label>
-            <input type="date" [ngModel]="currentJoueur.dateTransfert | date: 'yyyy-MM-dd'" (ngModelChange)=" currentJoueur.dateTransfert= $event" name="dateTransfert" class="form-control">
+            <input type="date" [ngModel]="currentJoueur.dateTransfert | date: 'yyyy-MM-dd'" (ngModelChange)=" currentJoueur.dateTransfert= $event" name="dateTransfert" formControlName="dateTransfert" class="form-control">
+            @if (joueurForm.controls['dateTransfert']?.hasError('required') && joueurForm.controls['dateTransfert']?.touched) {
+                <div class="text-danger">Date est obligatoire</div>
+            }
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
             <label>Durée de Contrat</label>
-            <input type="text" [(ngModel)]="currentJoueur.dureContrat" name="dureContrat" class="form-control">
+            <input type="text" [(ngModel)]="currentJoueur.dureContrat" name="dureContrat" formControlName="dureContrat" class="form-control">
+            @if (joueurForm.controls['dureContrat']?.hasError('required') && joueurForm.controls['dureContrat']?.touched) {
+                <div class="text-danger">Durée est obligatoire</div>
+            }
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
             <label>Prix de Joueur</label>
-            <input type="number" [(ngModel)]="currentJoueur.prixJoueur" name="prixJoueur" class="form-control">
+            <input type="number" [(ngModel)]="currentJoueur.prixJoueur" name="prixJoueur" formControlName="prixJoueur" class="form-control">
+            @if (joueurForm.controls['prixJoueur']?.hasError('required') && joueurForm.controls['prixJoueur']?.touched) {
+                <div class="text-danger">Prix est obligatoire</div>
+            }
         </div>
         <div class="mt-2">
-            <button type="submit" (click)="updateJoueur()" class="btn btn-success">Modifier</button>
+            <button type="submit" (click)="updateJoueur()" [disabled]="joueurForm.invalid" class="btn btn-success">Modifier</button>
         </div>
     </form>
 </div>

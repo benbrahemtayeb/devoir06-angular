@@ -17,20 +17,19 @@ export class RechercheParNom implements OnInit{
   searchTerm!: string;
   joueurs: Joueur[];
   equipes?: Equipe[];
+  allJoueurs: Joueur[];
   idEquipe?: number;
   constructor(private joueurService: joueur){
-    this.joueurs=[];
     this.joueurs = this.joueurService.listeJoueur();
+    this.allJoueurs=this.joueurService.listeJoueur();
   }
   ngOnInit(): void {
     
   }
   onKeyUp(terme: string): void {
-    if (terme.trim() === '') {
-      this.joueurs = [];
-      return;
-    }
-    this.joueurs = this.joueurService.rechercherParNom(terme);
+    this.joueurs = this.allJoueurs.filter(item =>
+    item.nomJoueur?.toLowerCase().includes(terme));
+      
   }
   supprimerJoueur(j: Joueur){
     let conf = confirm("Etes-vous sûr ?");

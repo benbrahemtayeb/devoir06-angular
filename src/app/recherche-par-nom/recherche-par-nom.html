@@ -21,7 +21,7 @@
                     <tr> <th>Id</th><th>Name</th> <th>Club</th> <th>Transfer Date</th> <th>Contract Duration</th> <th>Market Value</th> </tr>
                 }
             </thead>
-            @for(joueur of joueurs | searchFilter: searchTerm ; track joueur.idJoueur){
+            @for(joueur of joueurs | searchFilter: searchTerm ;track joueur.idJoueur){
                 <tbody>
                     <tr>
                         <td>{{joueur.idJoueur}}</td>
